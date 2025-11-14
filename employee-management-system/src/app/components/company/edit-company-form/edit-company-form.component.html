@@ -1,0 +1,49 @@
+<form [formGroup]="companyForm" (ngSubmit)="onSubmit()" class="p-4 border rounded container mt-4">
+  <div formGroupName="company">
+    <div class="mb-3">
+      <label class="form-label">Company Name <span class="text-danger">*</span></label>
+      <input formControlName="name" class="form-control" />
+      @if (companyForm.get('company.name')?.invalid && companyForm.get('company.name')?.touched) {
+      <div class="text-danger mt-1">Name must be at least 2 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description <span class="text-danger">*</span></label>
+      <input formControlName="description" class="form-control" />
+      @if (companyForm.get('company.description')?.invalid &&
+      companyForm.get('company.description')?.touched) {
+      <div class="text-danger mt-1">Description must be at least 5 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Founded Year <span class="text-danger">*</span></label>
+      <input type="number" formControlName="found_year" class="form-control" />
+      @if (companyForm.get('company.found_year')?.invalid &&
+      companyForm.get('company.found_year')?.touched) {
+      <div class="text-danger mt-1">Enter a valid year between 1900 and {{ currentYear }}.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Headquarters <span class="text-danger">*</span></label>
+      <input formControlName="headquaters" class="form-control" />
+      @if (companyForm.get('company.headquaters')?.invalid &&
+      companyForm.get('company.headquaters')?.touched) {
+      <div class="text-danger mt-1">Headquarters must be at least 2 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Website URL <span class="text-danger">*</span></label>
+      <input formControlName="website_url" class="form-control" />
+      @if (companyForm.get('company.website_url')?.invalid &&
+      companyForm.get('company.website_url')?.touched) {
+      <div class="text-danger mt-1">Enter a valid website URL.</div>
+      }
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>

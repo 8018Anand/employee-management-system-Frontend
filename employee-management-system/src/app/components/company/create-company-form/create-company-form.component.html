@@ -1,0 +1,63 @@
+<form [formGroup]="companyForm" (ngSubmit)="onSubmit()" class="p-4 border rounded container mt-4">
+  <div formGroupName="company">
+    <div class="mb-3">
+      <label class="form-label">Company Name <span class="text-danger">*</span></label>
+      <input formControlName="name" class="form-control" />
+      @if (companyForm.get('company.name')?.invalid && companyForm.get('company.name')?.touched) {
+      <div class="text-danger mt-1">Name must be at least 2 characters.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input formControlName="description" class="form-control" />
+      <!-- @if (companyForm.get('company.description')?.invalid &&
+      companyForm.get('company.description')?.touched) {
+      <div class="text-danger mt-1">Description must be at least 5 characters.</div>
+      } -->
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Founded Year <span class="text-danger">*</span></label>
+      <input type="number" formControlName="found_year" class="form-control" />
+      @if (companyForm.get('company.found_year')?.invalid &&
+      companyForm.get('company.found_year')?.touched) {
+      <div class="text-danger mt-1">Enter a valid year between 1900 and {{ currentYear }}.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Headquarters<span class="text-danger">*</span></label>
+      <input formControlName="headquaters" class="form-control" />
+      <!-- @if (companyForm.get('company.headquaters')?.invalid &&
+      companyForm.get('company.headquaters')?.touched) {
+      <div class="text-danger mt-1">Headquarters must be at least 2 characters.</div>
+      } -->
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Website URL</label>
+
+      <div class="input-group">
+        <select class="form-select" formControlName="website_url" (input)="onPrefixChange($event)">
+          <option value="">None</option>
+          <option value="1">https://</option>
+          <option value="2">http://</option>
+        </select>
+
+        <input class="form-control" formControlName="website_url" placeholder="www.example.com" />
+      </div>
+      @if(companyForm.get('company.website_url')?.touched &&
+      companyForm.get('company.website_url')?.invalid) { @if
+      (companyForm.get('company.website_url')?.errors?.['duplicatePrefix']) {
+      <div class="text-danger mt-1">Please remove the duplicated prefix (http:// or https://).</div>
+      } @if (companyForm.get('company.website_url')?.errors?.['invalidDomain']) {
+      <div class="text-danger mt-1">Enter a valid domain name (e.g., example.com).</div>
+      } @if (companyForm.get('company.website_url')?.errors?.['domainNotSelected']) {
+      <div class="text-danger mt-1">Please select a protocol (http:// or https://).</div>
+      } }
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>

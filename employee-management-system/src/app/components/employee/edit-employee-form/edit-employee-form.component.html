@@ -1,0 +1,61 @@
+<!-- <div class="container my-4">404 Notfound</div> -->
+
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="p-4 border rounded container mt-4">
+  <div class="mb-3">
+    <label class="form-label">First Name<span class="text-danger">*</span> </label>
+    <input formControlName="first_name" class="form-control" />
+    @if (employeeForm.get('first_name')?.invalid && employeeForm.get('first_name')?.touched) {
+    <div class="text-danger mt-1">First name must be at least 2 characters.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Last Name <span class="text-danger">*</span> </label>
+    <input formControlName="last_name" class="form-control" value="`${emp.last_name}`" />
+    @if (employeeForm.get('last_name')?.invalid && employeeForm.get('last_name')?.touched) {
+    <div class="text-danger mt-1">Last name must be at least 2 characters.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email<span class="text-danger">*</span> </label>
+    <input formControlName="email" class="form-control" />
+    @if (employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched) {
+    <div class="text-danger mt-1">Enter a valid email.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Phone<span class="text-danger">*</span> </label>
+    <input formControlName="phone" class="form-control" />
+    @if (employeeForm.get('phone')?.invalid && employeeForm.get('phone')?.touched) {
+    <div class="text-danger mt-1">Enter a 10-digit phone number.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Role</label>
+    <input formControlName="designation" class="form-control" />
+    @if (employeeForm.get('designation')?.invalid && employeeForm.get('designation')?.touched) {
+    <div class="text-danger mt-1">Designation is required.</div>
+    }
+  </div>
+  <!-- <div class="mb-3">
+    <label class="form-label">Company ID<span class="text-danger">*</span></label>
+    <input formControlName="comp_id" class="form-control" />
+    @if (employeeForm.get('comp_id')?.invalid && employeeForm.get('comp_id')?.touched) {
+    <div class="text-danger mt-1">Company ID is required.</div>
+    }
+  </div> -->
+
+  <div class="mb-3">
+    <label class="form-label">Date of Joining</label>
+    <input type="date" formControlName="date_of_joining" class="form-control" />
+    @if (employeeForm.get('date_of_joining')?.invalid &&
+    employeeForm.get('date_of_joining')?.touched) {
+    <div class="text-danger mt-1">Date of joining is required.</div>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
